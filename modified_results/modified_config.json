@@ -1,0 +1,152 @@
+{
+  "model_name": "modified_mlp_spambase",
+  "framework": "TensorFlow/Keras 2.22.0",
+  "random_seed": 42,
+  "modification": {
+    "type": "Dropout + EarlyStopping",
+    "motivation": "Baseline overfit setelah epoch 9 (val_loss naik, gap train-val membesar)",
+    "changes_from_baseline": [
+      "Dropout(0.3) setelah hidden_1 dan hidden_2",
+      "EarlyStopping(monitor=val_loss, patience=10, restore_best_weights=True)",
+      "max epochs dinaikkan 50 -> 100 (training dihentikan otomatis oleh EarlyStopping)"
+    ],
+    "unchanged_from_baseline": [
+      "arsitektur 57-64-32-1",
+      "Adam lr=0.001",
+      "batch_size=32",
+      "binary_crossentropy",
+      "threshold=0.5",
+      "data & split"
+    ]
+  },
+  "architecture": {
+    "input_dim": 57,
+    "layers": [
+      {
+        "name": "hidden_1",
+        "type": "Dense",
+        "units": 64,
+        "activation": "relu"
+      },
+      {
+        "name": "dropout_1",
+        "type": "Dropout",
+        "rate": 0.3
+      },
+      {
+        "name": "hidden_2",
+        "type": "Dense",
+        "units": 32,
+        "activation": "relu"
+      },
+      {
+        "name": "dropout_2",
+        "type": "Dropout",
+        "rate": 0.3
+      },
+      {
+        "name": "output_spam",
+        "type": "Dense",
+        "units": 1,
+        "activation": "sigmoid"
+      }
+    ],
+    "total_parameters": 5825
+  },
+  "training": {
+    "optimizer": "Adam",
+    "learning_rate": 0.001,
+    "loss": "binary_crossentropy",
+    "metrics": [
+      "accuracy"
+    ],
+    "max_epochs": 100,
+    "batch_size": 32,
+    "classification_threshold": 0.5,
+    "early_stopping": {
+      "monitor": "val_loss",
+      "patience": 10,
+      "restore_best_weights": true
+    }
+  },
+  "result_summary": {
+    "epochs_run": 18,
+    "best_epoch": 8,
+    "best_val_loss": 0.1981559693813324,
+    "validation_metrics": {
+      "accuracy": 0.936608557844691,
+      "precision": 0.9045801526717557,
+      "recall": 0.9404761904761905,
+      "f1": 0.9221789883268483,
+      "loss": 0.1981559693813324
+    }
+  },
+  "dataset": {
+    "train_samples": 2947,
+    "val_samples": 631,
+    "test_samples": 632,
+    "feature_order": [
+      "word_freq_make",
+      "word_freq_address",
+      "word_freq_all",
+      "word_freq_3d",
+      "word_freq_our",
+      "word_freq_over",
+      "word_freq_remove",
+      "word_freq_internet",
+      "word_freq_order",
+      "word_freq_mail",
+      "word_freq_receive",
+      "word_freq_will",
+      "word_freq_people",
+      "word_freq_report",
+      "word_freq_addresses",
+      "word_freq_free",
+      "word_freq_business",
+      "word_freq_email",
+      "word_freq_you",
+      "word_freq_credit",
+      "word_freq_your",
+      "word_freq_font",
+      "word_freq_000",
+      "word_freq_money",
+      "word_freq_hp",
+      "word_freq_hpl",
+      "word_freq_george",
+      "word_freq_650",
+      "word_freq_lab",
+      "word_freq_labs",
+      "word_freq_telnet",
+      "word_freq_857",
+      "word_freq_data",
+      "word_freq_415",
+      "word_freq_85",
+      "word_freq_technology",
+      "word_freq_1999",
+      "word_freq_parts",
+      "word_freq_pm",
+      "word_freq_direct",
+      "word_freq_cs",
+      "word_freq_meeting",
+      "word_freq_original",
+      "word_freq_project",
+      "word_freq_re",
+      "word_freq_edu",
+      "word_freq_table",
+      "word_freq_conference",
+      "char_freq_;",
+      "char_freq_(",
+      "char_freq_[",
+      "char_freq_!",
+      "char_freq_$",
+      "char_freq_#",
+      "capital_run_length_average",
+      "capital_run_length_longest",
+      "capital_run_length_total"
+    ],
+    "target_mapping": {
+      "0": "Non-Spam",
+      "1": "Spam"
+    }
+  }
+}
